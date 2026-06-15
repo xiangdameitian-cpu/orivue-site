@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ORIVUE（オリビュー）｜知ってるつもりが、知らなかった</title>
+<meta name="description" content="ORIVUE（オリビュー）は、Origin（起源）× View（視点）を掛け合わせた造語。日常のありふれたモノを、新しい視点で再定義するブランドです。生活雑貨・日用品・文房具をAmazon.co.jpにて販売中。" />
+<meta name="theme-color" content="#d98c8c" />
+
+<!-- Open Graph / SNSシェア用 -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ORIVUE" />
+<meta property="og:title" content="ORIVUE（オリビュー）｜知ってるつもりが、知らなかった" />
+<meta property="og:description" content="日常のありふれたモノを、新しい視点で再定義するブランド。See the Origin. Change the View." />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d98c8c'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='white'/%3E%3C/svg%3E" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --red: #d98c8c;          /* 淡い赤（ブランドカラー） */
+    --red-deep: #c0696a;     /* アクセント・ホバー */
+    --red-tint: #faf0ef;     /* 背景の淡い赤 */
+    --gray-900: #2b2b2e;     /* 見出し・本文の濃いグレー */
+    --gray-700: #4c4c52;
+    --gray-500: #7d7d84;     /* 補助テキスト */
+    --gray-200: #e7e6e6;     /* 罫線 */
+    --gray-100: #f5f4f4;     /* 背景グレー */
+    --white: #ffffff;
+    --max: 1080px;
+    --serif: "Noto Serif JP", serif;
+    --sans: "Noto Sans JP", system-ui, sans-serif;
+    --display: "Cormorant Garamond", "Noto Serif JP", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--gray-900);
+    background: var(--white);
+    line-height: 1.9;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== Header ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 66px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand .mark {
+    width: 30px; height: 30px;
+    flex: 0 0 auto;
+  }
+  .brand .name {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 25px;
+    letter-spacing: 0.22em;
+    color: var(--gray-900);
+    line-height: 1;
+  }
+  .brand .reading {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gray-500);
+    margin-top: 3px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--gray-700);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red-deep); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--red-deep); transform: translateY(-1px); }
+  .btn svg { width: 15px; height: 15px; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--gray-900);
+    transition: 0.3s;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(1200px 500px at 80% -10%, var(--red-tint), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #fbf6f5 100%);
+    padding: clamp(70px, 13vw, 140px) 0 clamp(60px, 11vw, 120px);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -120px; top: -120px;
+    width: 420px; height: 420px;
+    border: 1.5px solid rgba(217, 140, 140, 0.35);
+    border-radius: 50%;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 260px; height: 260px;
+    border: 1.5px solid rgba(217, 140, 140, 0.22);
+    border-radius: 50%;
+  }
+  .hero .container { position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--red-deep);
+    margin-bottom: 26px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(30px, 6.6vw, 58px);
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+    color: var(--gray-900);
+  }
+  .hero h1 .accent {
+    background: linear-gradient(transparent 65%, rgba(217, 140, 140, 0.4) 65%);
+  }
+  .hero .lead {
+    margin-top: 30px;
+    font-size: clamp(15px, 2.2vw, 18px);
+    color: var(--gray-700);
+    max-width: 30em;
+    line-height: 2.1;
+  }
+  .hero .tagline {
+    margin-top: 34px;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(20px, 3.6vw, 30px);
+    color: var(--red-deep);
+    letter-spacing: 0.02em;
+  }
+  .hero .cta-row {
+    margin-top: 42px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .btn-lg { padding: 15px 30px; font-size: 14px; }
+  .link-arrow {
+    font-size: 14px;
+    color: var(--gray-700);
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .link-arrow:hover { color: var(--red-deep); }
+
+  /* ===== Sections ===== */
+  section { padding: clamp(64px, 11vw, 120px) 0; }
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--red-deep);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(24px, 4.4vw, 38px);
+    line-height: 1.5;
+    color: var(--gray-900);
+    letter-spacing: 0.02em;
+  }
+  .lead-text {
+    margin-top: 24px;
+    color: var(--gray-700);
+    font-size: clamp(15px, 2vw, 17px);
+    max-width: 40em;
+  }
+  .lead-text p + p { margin-top: 1.4em; }
+  .em { color: var(--red-deep); font-weight: 500; }
+
+  .bg-tint { background: var(--red-tint); }
+  .bg-gray { background: var(--gray-100); }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(36px, 6vw, 80px);
+    align-items: center;
+  }
+  .about-visual {
+    aspect-ratio: 4 / 5;
+    border-radius: 18px;
+    background:
+      radial-gradient(120% 90% at 75% 20%, var(--red-tint), transparent 55%),
+      linear-gradient(150deg, #f1eeee 0%, #e9e6e6 100%);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-visual .ring {
+    width: 56%; aspect-ratio: 1; border-radius: 50%;
+    border: 1.5px solid var(--red);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual .ring::before {
+    content: ""; width: 30%; aspect-ratio: 1; border-radius: 50%;
+    background: var(--red); opacity: 0.85;
+  }
+  .about-visual .vlabel {
+    position: absolute; bottom: 20px; left: 22px;
+    font-family: var(--display); font-style: italic;
+    font-size: 20px; color: var(--gray-700);
+  }
+
+  /* Mission / Vision */
+  .mv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 16px;
+  }
+  .mv-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 18px;
+    padding: clamp(28px, 4vw, 44px);
+  }
+  .mv-card .tag {
+    font-size: 12px; letter-spacing: 0.2em;
+    color: var(--red-deep); font-weight: 500;
+  }
+  .mv-card h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(20px, 3vw, 27px);
+    margin: 14px 0 18px;
+    color: var(--gray-900);
+    line-height: 1.5;
+  }
+  .mv-card p { color: var(--gray-700); font-size: 15px; }
+  .mv-card p + p { margin-top: 1.1em; }
+
+  /* Values */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 48px;
+  }
+  .value {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 32px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .value:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -22px rgba(192, 105, 106, 0.5);
+    border-color: var(--red);
+  }
+  .value .num {
+    font-family: var(--display);
+    font-size: 34px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .value h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    margin: 14px 0 4px;
+  }
+  .value .jp { font-size: 13px; color: var(--red-deep); letter-spacing: 0.08em; }
+  .value p { margin-top: 12px; color: var(--gray-700); font-size: 14.5px; }
+
+  /* Product standards */
+  .standards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 48px;
+  }
+  .standard {
+    text-align: center;
+    padding: 36px 26px;
+    border-radius: 16px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+  }
+  .standard .icon {
+    width: 56px; height: 56px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--red-tint);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--red-deep);
+  }
+  .standard .icon svg { width: 26px; height: 26px; }
+  .standard h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    margin-bottom: 12px;
+  }
+  .standard p { color: var(--gray-700); font-size: 14.5px; }
+  .standards-closing {
+    margin-top: 40px;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: clamp(17px, 2.6vw, 22px);
+    color: var(--gray-900);
+  }
+
+  /* Genres */
+  .genres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 44px;
+  }
+  .genre {
+    border-radius: 16px;
+    padding: 40px 26px;
+    background: linear-gradient(160deg, #ffffff, var(--red-tint));
+    border: 1px solid var(--gray-200);
+    text-align: center;
+  }
+  .genre .gi { font-size: 30px; }
+  .genre h3 { font-family: var(--serif); font-weight: 600; font-size: 20px; margin-top: 14px; }
+  .genre p { color: var(--gray-500); font-size: 13px; margin-top: 6px; letter-spacing: 0.1em; }
+
+  /* CTA band */
+  .cta-band {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    color: var(--white);
+    text-align: center;
+  }
+  .cta-band h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(22px, 4vw, 34px);
+    line-height: 1.5;
+  }
+  .cta-band p { margin-top: 16px; opacity: 0.92; font-size: 15px; }
+  .cta-band .btn {
+    margin-top: 32px;
+    background: var(--white);
+    color: var(--red-deep);
+    font-weight: 700;
+    padding: 15px 34px;
+    font-size: 15px;
+  }
+  .cta-band .btn:hover { background: #fff; transform: translateY(-2px); }
+
+  /* Business + Contact */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 16px;
+  }
+  .info-card {
+    border: 1px solid var(--gray-200);
+    border-radius: 18px;
+    padding: clamp(28px, 4vw, 40px);
+    background: var(--white);
+  }
+  .info-card h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+  .info-card p { color: var(--gray-700); font-size: 15px; }
+  .info-list { list-style: none; }
+  .info-list li {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gray-200);
+    font-size: 15px;
+  }
+  .info-list li:last-child { border-bottom: 0; }
+  .info-list .label {
+    flex: 0 0 92px;
+    color: var(--red-deep);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+  .info-list .value-txt a:hover { color: var(--red-deep); }
+
+  /* Footer */
+  footer {
+    background: var(--gray-900);
+    color: #d7d6d8;
+    padding: 60px 0 32px;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .footer-brand .name {
+    font-family: var(--display);
+    font-size: 26px;
+    letter-spacing: 0.22em;
+    color: #fff;
+  }
+  .footer-brand .reading { font-size: 11px; letter-spacing: 0.3em; color: #a9a8ac; margin-top: 6px; }
+  .footer-brand .tag {
+    margin-top: 16px;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--red);
+  }
+  .footer-nav { display: flex; gap: 40px; flex-wrap: wrap; }
+  .footer-nav .col h4 { font-size: 12px; letter-spacing: 0.2em; color: #8c8b8f; margin-bottom: 14px; }
+  .footer-nav .col a { display: block; font-size: 14px; color: #d7d6d8; padding: 5px 0; transition: color 0.2s; }
+  .footer-nav .col a:hover { color: var(--red); }
+  .copyright {
+    margin-top: 28px;
+    font-size: 12px;
+    color: #8c8b8f;
+    letter-spacing: 0.05em;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 860px) {
+    .about-grid, .mv-grid, .info-grid { grid-template-columns: 1fr; }
+    .standards, .genres { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .about-visual { aspect-ratio: 16 / 11; order: -1; }
+  }
+
+  @media (max-width: 720px) {
+    .nav-links {
+      position: fixed;
+      inset: 66px 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 8px 24px 22px;
+      transform: translateY(-130%);
+      transition: transform 0.35s ease;
+      box-shadow: 0 20px 30px -20px rgba(0,0,0,0.25);
+    }
+    .nav-links.open { transform: translateY(0); }
+    .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--gray-100); font-size: 15px; }
+    .nav-links .btn { margin-top: 16px; justify-content: center; }
+    .hamburger { display: flex; }
+    .footer-top { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { transition: none; opacity: 1; transform: none; }
+    .value:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="ORIVUE ホーム">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#d98c8c"/>
+        <circle cx="32" cy="32" r="16" fill="none" stroke="white" stroke-width="4"/>
+        <circle cx="32" cy="32" r="5" fill="white"/>
+      </svg>
+      <span>
+        <span class="name">ORIVUE</span>
+        <span class="reading" style="display:block;">オリビュー</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#philosophy">理念</a>
+      <a href="#values">Values</a>
+      <a href="#standards">商品基準</a>
+      <a href="#contact">会社情報</a>
+      <a class="btn" href="https://www.amazon.co.jp/s?k=ORIVUE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 4.6c-.3.7.2 1.4.9 1.4H17M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Amazonで見る
+      </a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow reveal">SEE THE ORIGIN. CHANGE THE VIEW.</span>
+      <h1 class="reveal">
+        知ってるつもりが、<br /><span class="accent">知らなかった</span>
+      </h1>
+      <p class="lead reveal">
+        日常のあらゆるモノには、<br />
+        まだ誰も気づいていない「もう一つの顔」がある。
+      </p>
+      <p class="tagline reveal">See the Origin. Change the View.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-lg" href="https://www.amazon.co.jp/s?k=ORIVUE" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 4.6c-.3.7.2 1.4.9 1.4H17M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Amazon.co.jp ストアへ
+        </a>
+        <a class="link-arrow" href="#about">ブランドについて &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal" aria-hidden="true">
+          <div class="ring"></div>
+          <span class="vlabel">Origin &times; View</span>
+        </div>
+        <div class="reveal">
+          <p class="section-label">ABOUT US</p>
+          <h2 class="section-title">ORIVUEについて</h2>
+          <div class="lead-text">
+            <p>
+              ORIVUE（オリビュー）は、<br />
+              <span class="em">Origin（起源）× View（視点）</span>を掛け合わせた造語です。
+            </p>
+            <p>
+              モノの本質・素材・歴史、その存在意義に立ち返り（Origin）、
+              そこに新しい角度・解釈・文脈を与える（View）。
+            </p>
+            <p>
+              あなたが毎日何気なく使っているモノ──<br />
+              その形、その素材、その使い方は、
+              本当にあなたにとって最良の答えでしょうか？
+              ORIVUEはその問いから始まります。
+            </p>
+            <p>
+              モノの起源に立ち返り、「こんな視点もあったのか」と思える瞬間を届けること。
+              それが私たちの存在意義です。
+            </p>
+            <p>
+              「なぜこれがあるのか」を問い直し、日常をアップデートしたい人のためのブランドです。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Philosophy (Mission / Vision) ===== -->
+  <section id="philosophy" class="bg-tint">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">PHILOSOPHY</p>
+        <h2 class="section-title">企業理念</h2>
+      </div>
+      <div class="mv-grid">
+        <div class="mv-card reveal">
+          <span class="tag">MISSION ― 私たちの使命</span>
+          <h3>「当たり前を、問い直す。」</h3>
+          <p>
+            あなたも感じたことがあるはず。<br />
+            「なんとなく選び続けてきたけれど、もっといい選択肢があるのでは？」
+            そう感じたことが一度でもある人へ。
+          </p>
+          <p>
+            日常にあるモノは、すでに完成されているように見える。
+            でも私たちは問いかける。それは本当に、最良の形をしているのか、と。
+          </p>
+          <p>
+            ORIVUEは、ありふれた日用品の起源に立ち返り、新しい視点でその価値を再定義することで、
+            人々の暮らしに小さな「発見の喜び」を届けます。
+          </p>
+        </div>
+        <div class="mv-card reveal">
+          <span class="tag">VISION ― 目指す世界</span>
+          <h3>「視点が変われば、世界が変わる。」</h3>
+          <p>
+            私たちは、モノを売るブランドではなく、「ものの見方」を届けるブランドでありたい。
+          </p>
+          <p>
+            ORIVUEのプロダクトに触れた人が「こんな考え方があったのか」と感じる瞬間が、
+            世界を少しだけ豊かにすると信じています。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Values ===== -->
+  <section id="values">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">VALUES</p>
+        <h2 class="section-title">バリュー</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value reveal">
+          <div class="num">01</div>
+          <h3>Re-Origin</h3>
+          <span class="jp">本質回帰</span>
+          <p>流行に流されず、まずモノの本質・起源を問う。</p>
+        </div>
+        <div class="value reveal">
+          <div class="num">02</div>
+          <h3>New View</h3>
+          <span class="jp">視点革新</span>
+          <p>一つの答えに満足せず、常に別の角度を探し続ける。</p>
+        </div>
+        <div class="value reveal">
+          <div class="num">03</div>
+          <h3>Quiet Impact</h3>
+          <span class="jp">静かな衝撃</span>
+          <p>派手さより、使ったときに「あ、これだ」と気づく体験を届ける。</p>
+        </div>
+        <div class="value reveal">
+          <div class="num">04</div>
+          <h3>Daily First</h3>
+          <span class="jp">日常最優先</span>
+          <p>特別な日だけでなく、365日の日常に価値を届ける。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Product Standards ===== -->
+  <section id="standards" class="bg-gray">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">PRODUCT STANDARDS</p>
+        <h2 class="section-title">ORIVUEのプロダクト基準</h2>
+        <p class="lead-text">私たちが商品を選ぶとき、必ず3つの問いに答えます。</p>
+      </div>
+      <div class="standards">
+        <div class="standard reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>
+          </div>
+          <h3>視点が違うか？</h3>
+          <p>既存の商品と「なにか一つ」見方が変わるものか。</p>
+        </div>
+        <div class="standard reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0012 2z"/></svg>
+          </div>
+          <h3>「なるほど」があるか？</h3>
+          <p>使った人が、思わず誰かに話したくなる発見があるか。</p>
+        </div>
+        <div class="standard reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+          </div>
+          <h3>日常に溶け込むか？</h3>
+          <p>飾り棚でなく、毎日の生活の中で使われるものか。</p>
+        </div>
+      </div>
+      <p class="standards-closing reveal">この3つを満たすモノだけを、ORIVUEは届けます。</p>
+    </div>
+  </section>
+
+  <!-- ===== Genres ===== -->
+  <section id="genres">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">CATEGORIES</p>
+        <h2 class="section-title">取り扱いジャンル</h2>
+      </div>
+      <div class="genres">
+        <div class="genre reveal">
+          <div class="gi">🧺</div>
+          <h3>生活雑貨</h3>
+          <p>LIVING GOODS</p>
+        </div>
+        <div class="genre reveal">
+          <div class="gi">🧴</div>
+          <h3>日用品</h3>
+          <p>DAILY NECESSITIES</p>
+        </div>
+        <div class="genre reveal">
+          <div class="gi">✒️</div>
+          <h3>文房具</h3>
+          <p>STATIONERY</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA Band ===== -->
+  <section class="cta-band">
+    <div class="container reveal">
+      <h2>「こんな視点もあったのか」を、<br />あなたの日常に。</h2>
+      <p>ORIVUEの商品はAmazon.co.jpにて販売中です。</p>
+      <a class="btn" href="https://www.amazon.co.jp/s?k=ORIVUE" target="_blank" rel="noopener">
+        Amazon.co.jp ストアを見る
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Business / Contact ===== -->
+  <section id="contact" class="bg-gray">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">COMPANY</p>
+        <h2 class="section-title">会社情報</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card reveal">
+          <h3>事業内容</h3>
+          <p>国内企業からの卸仕入れ・中国メーカーからの輸入販売</p>
+        </div>
+        <div class="info-card reveal">
+          <h3>お問い合わせ</h3>
+          <ul class="info-list">
+            <li>
+              <span class="label">ブランド</span>
+              <span class="value-txt">ORIVUE（オリビュー）</span>
+            </li>
+            <li>
+              <span class="label">TEL</span>
+              <span class="value-txt"><a href="tel:050-8893-5315">050-8893-5315</a></span>
+            </li>
+            <li>
+              <span class="label">販売店</span>
+              <span class="value-txt"><a href="https://www.amazon.co.jp/s?k=ORIVUE" target="_blank" rel="noopener">Amazon.co.jp</a></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="name">ORIVUE</div>
+        <div class="reading">オリビュー</div>
+        <div class="tag">See the Origin. Change the View.</div>
+      </div>
+      <div class="footer-nav">
+        <div class="col">
+          <h4>BRAND</h4>
+          <a href="#about">ORIVUEについて</a>
+          <a href="#philosophy">企業理念</a>
+          <a href="#values">バリュー</a>
+        </div>
+        <div class="col">
+          <h4>PRODUCT</h4>
+          <a href="#standards">プロダクト基準</a>
+          <a href="#genres">取り扱いジャンル</a>
+          <a href="https://www.amazon.co.jp/s?k=ORIVUE" target="_blank" rel="noopener">Amazonストア</a>
+        </div>
+        <div class="col">
+          <h4>CONTACT</h4>
+          <a href="tel:050-8893-5315">TEL 050-8893-5315</a>
+          <a href="#contact">会社情報</a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year"></span> ORIVUE. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // モバイルメニュー開閉
+  var hamburger = document.getElementById('hamburger');
+  var navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // スクロールに合わせたフェードイン
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // フッターの年号
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
